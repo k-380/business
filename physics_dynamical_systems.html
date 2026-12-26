@@ -1,0 +1,429 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>力学系から眺める物理学 ―― 熱伝導からブラックホールまで</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#172e40;font:16px/1.98 "Yu Gothic",Meiryo,sans-serif;overflow-wrap:anywhere}a{color:#146392;text-decoration:none}a:hover{text-decoration:underline}header{background:#10293c;position:sticky;top:0;z-index:4}nav,main{max-width:1000px;margin:auto;padding:0 24px}nav{display:flex;align-items:center;gap:19px;height:54px;font-size:14px}nav a{color:white}nav a:first-child{margin-right:auto;font:bold 17px Georgia;letter-spacing:2px;color:#8ce0d0}main{padding-bottom:70px}article{max-width:748px;margin:36px auto}h1,h2,h3,.lead,blockquote{font-family:Georgia,"Yu Mincho","Noto Serif CJK JP",serif;line-height:1.55}h1{font-size:clamp(29px,4vw,46px);margin:10px 0}h2{font-size:25px;margin:30px 0 10px}h3{font-size:20px;margin:26px 0 6px}p{margin:10px 0 18px}.cover{position:relative;background:#10293c;color:white;margin:18px 0 0;overflow:hidden;border-radius:12px}.cover div{padding:32px;position:relative}.cover svg{position:absolute;right:-3%;bottom:0;width:48%;height:100%}.cover small{color:#9fe3dc}.cover p{margin:0;font-size:18px}small,.tag{font:bold 12px/1.6 system-ui;letter-spacing:.09em;color:#127268}.map,.grid,.eq,.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.map section{border-top:3px solid #267f83;padding:10px;background:#edf2ef}.map a{display:block;font-size:14px;padding:5px;color:#183b55;border-bottom:1px solid #cedddc}.map i{font:13px monospace;color:#15796b;margin-right:8px}.map a.on{background:#143954;color:white}.map a.on i{color:#8ce0d0}.strip{display:flex;gap:3px;margin:14px 0 26px}.strip a{flex:1;text-align:center;background:#e4ebe9;font:13px/30px monospace}.strip .on{background:#156c69;color:white}.lead{font-size:clamp(21px,3vw,28px);color:#136960}.eq{margin:22px 0}.eq div{background:white;padding:14px 10px;border:1px solid #d6dfdf;border-radius:6px;text-align:center;font:21px/1.7 'Cambria Math',Georgia,serif}.eq small{display:block}.eq div:last-child:nth-child(odd){grid-column:1/-1}em{color:#b45309;font-style:normal}b{color:#1463ab}sup,sub{font-size:.72em}details{border-top:1px solid #cad6d5;padding:10px 0}summary{cursor:pointer;color:#174f70;font-weight:bold}summary:hover{color:#127268}details p{margin:8px 0}.lab{scroll-margin-top:65px;background:#e7efef;border-radius:12px;padding:20px}.lab h2{margin:0}.lab p{max-width:740px}.params{margin:12px 0;gap:10px 24px}.params label,.clock{font-size:14px;font-weight:bold}.params output{float:right;font:16px monospace;color:#115b63}input{width:100%;margin:4px 0;accent-color:#146865;display:block;cursor:pointer}button,.pager a,select{font:inherit;font-size:14px;border-radius:6px;padding:7px 13px;border:1px solid #adbfca;background:white;color:#174360;cursor:pointer}button:hover,.pager a:hover{background:#d3e7ee}button.active,#play{background:#135e63;color:white}.row,.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pager{justify-content:space-between;margin-top:32px}.clock{margin:10px 0}.grid>div{background:white;border-radius:7px;padding:10px;min-width:0}.grid>div:only-child{grid-column:1/-1}.grid strong{font-size:14px}.grid svg,.grid canvas{display:block;width:100%;height:auto;max-height:310px}.grid canvas{object-fit:contain}.stat{background:#14374b;color:white;padding:10px 14px;margin:12px 0;font:15px/1.8 system-ui;border-radius:6px}.lab details,.caption{font-size:14px}.caption{color:#3b5867;line-height:1.65}.lab details{margin-top:8px}blockquote{margin:26px 0;border-left:3px solid #168077;padding:14px;font-size:21px}.branch a{padding:13px;background:white;border-left:3px solid teal}li{margin:14px 0}
+@media(max-width:760px){.map{grid-template-columns:1fr 1fr}.cover svg{opacity:.38}.cover div{padding:20px}nav,main{padding-left:14px;padding-right:14px}nav{gap:12px;font-size:13px}.lab{padding:12px}.map section{padding:6px}.map a{font-size:13px}.map i{margin-right:3px}}
+@media(max-width:620px){.grid,.params,.eq{grid-template-columns:1fr}.cover p{font-size:15px}.cover h1{font-size:26px}nav a:first-child{font-size:13px;letter-spacing:0}.strip a{font-size:11px}.lab{margin:0 -5px}button{padding:7px 9px}.eq div{font-size:19px}.map small{letter-spacing:0}.map a{padding:4px 1px}.grid>div{padding:7px}h1{font-size:28px}}
+</style>
+<header><nav><a href="#0">Φ / 物理学</a><a href="#map">目次・地図</a><a href="#terms">用語</a><a href="#math">数式</a><a href="#refs">文献</a></nav></header><main id="app"></main>
+<script>
+const book=`
+物理学は世界の変化を記述する|鉄板に書いた文字は、どこへ消える？
+熱いペン先で鉄板に一本の線を引いたとしよう。赤外線カメラには、くっきりした筋が映る。やがて線の輪郭がぼやけ、どこをなぞったか分からなくなる。最後の一枚から、最初の筆跡を読めるだろうか。
+まず板を断熱する。熱が外へ逃げなくても、線の中心は冷める。隣が温まるからだ。ここで早くも、熱がどれだけあるかと、熱がどこにあったかという二つの問いが分かれる。
+状態の記録@X(0) → X(t)|時間発展@X(t) = Φₜ(X(0))
+X は未来を計算するために残す記録。括弧の中は時刻、Φₜ はその記録を t だけ先へ送る規則だ。X に何を選ぶかで、同じ世界から引き出せる答えが変わる。
+振り子なら角度と角速度、音なら空気の圧力変動と流速、粒子なら位置と運動量。流れる水は場所ごとの速度を必要とし、鉄板では場所ごとの温度を残す。身の回りの変化を一冊のノートに書く方法が見えてくる。
+細い筋と太い筋を重ねて加熱した。どちらの模様が先に読めなくなるだろう。時刻を動かしてから、細い成分をゼロにして比べよう。
+中央の最高温度が下がっても平均は一定だ。表面の色から消えていくのは配置の特徴だ。終章で同じ板を再び開こう。そのときは、失ったように見えるものを数式で指定できる。
+熱工学では温度むらを減らしたい。画像復元では、ぼける前の細部を取り戻したい。同じ現象でも時間の向きで仕事の難しさが変わる。
+断熱板で全点が一斉に冷え続けることはあるか。@内部発熱も仕事もなく熱容量が一定なら、平均温度が下がってしまうので起きない。|振り子を写真一枚に収めれば次の位置が分かるか。@左右どちらに動いているかが抜けている。同じ写真から異なる未来が出る。
+ブラックホールが放射を残して消えたら、落ちた物の違いはどこに残るのか。そこへ行くにはまず「いま」を漏れなく書く練習がいる。
+断熱した一様な正方形の薄板。座標・時間は無次元、温度は °C。Mₙ=cos(nπx)cos(nπy)、初期値40+12M₂+AM₈。各項を exp(−2n²π²·0.01t) 倍する厳密解。四辺の法線方向の傾きはゼロ。色の範囲は固定。
+#
+状態と時間発展|振り子が一番下に来た。次はどちらへ行く？
+角度がゼロでも右に通過する場合と左に通過する場合がある。そこで方眼紙の横に角度、縦に角速度を取る。一枚の写真で重なっていた二つの瞬間が、別々の点に分かれる。
+未来を決める量の組を状態、取りうる組の集合を状態空間という。出発点が初期条件であり、時間とともに点が描く線が軌道だ。各点に「次に進む方向と速さ」を矢印で描けば、運動の規則を一枚に収められる。
+自律系@dx/dt = F(x)|単振り子@θ′ = ω　ω′ = −(g/L) sin θ − γω
+太字の代わりに x 一文字で数の組も表す。F は状態から変化率を返す関数。′ は時間微分。鉛直下からの角度 θ、角速度 ω、重力加速度 g、長さ L、速度に比例する抵抗の係数 γ を使った。右向きを正にすると重力の符号は負になる。
+自由落下は高さと速度を組にし、上向き正で y′=v、v′=−g。一定割合で増える人口は N′=rN、室温との差が縮む冷却は ΔT′=−kΔT。この二例は一個の数で出発できる。
+摩擦をゼロにし、右端で手を離す。時刻歴が山になる瞬間、位相図の点はどの軸を横切るか。次に摩擦を加えよう。
+折り返す瞬間に ω=0 となり横軸に来る。摩擦があると一周後の山が低い。位相図では同じ変化が内向きの渦になる。高さを時間に沿って読む図と、速度との組で読む図の違いだ。
+機械の振動診断では、変位が小さい瞬間にも大きな速度がありうる。位相図なら通過と静止を見分けられる。
+原点から手を離すとどうなるか。@初速もゼロなら両方の微分がゼロでそのまま。これを平衡点という。|摩擦のある軌道が原点へ向かう理由は？@単位質量あたりの力学的エネルギー E=L²ω²/2+gL(1−cos θ) は E′=−γL²ω²。運動するたびエネルギーが減る。
+冷却のように、変化率が現在値の定数倍である場合を解いてみよう。
+L=1 m、g=9.81 m/s²。支点固定、質点、糸は剛体棒として扱う。角度入力は度、内部は rad。4次ルンゲ・クッタ法（RK4）で刻み最大0.01 s。θ は回転数を含む連続角として表示する。初期値問題に空間境界はない。エネルギーは J/kg。
+#
+指数関数|冷めかけのコーヒーは、なぜなかなか冷めない？
+室温20°Cで80°Cのコーヒーが最初の5分で50°Cになった。同じ割合で温度差が縮むなら、その次は35°Cだ。毎回半分になるのは温度計の読みと室温との差である。
+短い時間 Δt の増分が axΔt なら、値はほぼ (1+aΔt) 倍になる。一定時間を細かく刻むほど、小さな倍率の積が連続な曲線に近づく。
+変化の規則@dx/dt = ax|解@x(t) = x(0)e<sup>at</sup>
+a は単位時間あたりの割合で次元は時間の逆数。x≠0 で両辺を x で割ると (ln|x|)′=a。0 から t まで積分し ln|x(t)|−ln|x(0)|=at。指数を取り初期値の符号を保てば右式になる。初期値ゼロも代入で確かめられる。
+a が負なら原点へ、正なら原点から離れ、ゼロなら全点で静止する。放射性核の平均残数と抵抗 R を通して放電する容量 C の電圧は減衰し、後者の a は −1/(RC)。資源が十分な人口増加なら正を取る。
+係数を負から正へ動かそう。半分になるまでの時間は a を負のまま2倍にするとどうなるか。
+a<0 では半減時間は ln 2/|a|。グラフの高さが変わっても半分になる時間間隔は等しい。a=0 の直線も指数関数の一員だ。
+熱容量 C と熱コンダクタンス G で一様温度の物体を表せば、時定数は C/G。電気の RC と同じく、最初の差の約37%まで減る時間である。
+初期値を2倍にすると半減時間は？@解全体が2倍になる。比を取ると初期値は消える。|a が正でも静止できるか。@x(0)=0 なら静止する。ただし小さなずれが増える不安定な平衡だ。
+指数関数は増えるか減るか。係数に虚数を許すと、第三の動きが現れる。
+x(0)=1。時間は秒、a は s⁻¹、x は相対値。解析解を直接評価。縦軸は増大に合わせて自動調整。空間境界なし。
+#
+虚数とは回転である|一定の速さで回る針の影は、なぜ波になる？
+時計の針の先から横軸に垂線を下ろす。足は左右を往復する。縦軸への影も同じ形で、山が来る時刻だけが少しずれる。
+複素数 x+iy を点 (x,y) に置く。i を掛けると −y+ix だから、矢印が反時計回りに90°回る。現在の矢印にいつも直角な速度を与えれば長さは変わらない。
+オイラーの公式@e<sup>iθ</sup> = cos θ + i sin θ|成長と回転@e<sup>(a+ib)t</sup> = e<sup>at</sup>e<sup>ibt</sup>
+右辺の cos θ+i sin θ を θ で微分すると i 倍した自分自身になり、θ=0 で1。指数関数と同じ初期値問題を解いている。実数 a は半径の成長率、b は毎秒の回転角。位相は bt だ。
+a だけなら前章の数直線、b だけなら円、両方あれば螺旋。実部のグラフがゼロを横切っても、矢印は縦を向いただけかもしれない。
+a=0 で b の符号を反転する。横の影と縦の影のどちらが変わるか。次に a を負にして一周後の長さを比べよう。
+cos は偶関数、sin は奇関数。横の影だけを見れば回転の向きが分からない。絶対値だけを測ると、そもそも回ったかさえ分からない。
+交流回路は振幅と位相を一つの複素数にまとめる。量子力学でも相対位相が、二つの波を重ねたときの強め合いを決める。
+i を2回掛けると？@180°回転し −1 倍になる。|b を倍にしたら同じ時刻の半径は？@e<sup>at</sup> で変わらない。回転数だけが倍になる。
+成長率と回転数はどこから来るのか。振り子の二本の式から読み出してみよう。
+z(0)=1、z′=(a+ib)z の解析解。時間 s、a は s⁻¹、b は rad/s。平面の縦横は等縮尺。原点からの線が現在値。空間境界なし。
+#
+固有値|ばねの摩擦を増やし続けると、最速で止まるのか？
+ドアクローザーが弱すぎると扉は行き過ぎ、強すぎると閉まるまで待たされる。位置と速度が互いの変化率を決める二本の式から、閉まり方を予想したい。
+行列 A は数の組を別の組へ写す係数の表だ。特別な向き v≠0 で Av=λv なら、A の働きはその向きで定数倍になる。v を固有ベクトル、倍率 λ を固有値という。複素数の組も許す。
+線形系@x′ = Ax　x(t) = e<sup>At</sup>x(0)|一つのモード@x(t) = e<sup>λt</sup>v
+右式を微分し Av=λv を使えば左の規則を満たす。独立な固有ベクトルが十分あれば初期値をそれらに分け、別々に進めて足せる。行列指数 e<sup>At</sup> はこの操作を一般化した I+At+A²t²/2!+… で、I は何も変えない行列だ。
+ばねの式 q″+2d q′+Ω²q=0 に e<sup>λt</sup> を入れると λ²+2dλ+Ω²=0。d は減衰率、Ω は固有角振動数。d が Ω より小さい正数なら減衰振動、等しければ臨界、大きければ負の実根二つの過減衰。d=0 なら非減衰だ。
+四つの条件を順に選び、変位が初めてゼロになるか調べる。固有値図をタップして点を右半面へ移してみよう。
+実部が正ならそのモードは増大する。すべて負なら原点へ収束する。過減衰で摩擦を増すと、遅い根 −d+√(d²−Ω²) はゼロへ近づく。これが扉を待つ時間を長くする。
+制御工学ではフィードバックで閉ループ系の極を動かす。第6章で応答の式の分母から同じ根が現れる。
+純虚数の固有値だけなら必ず有界か。@一般には言えない。x′=y、y′=0 は固有値が両方ゼロでも y(0)=1 なら x が直線的に増える。虚軸上の根に非自明なジョルダンブロックがないことが必要だ。|臨界で二つの解はどうなる？@重根 λ に対し e^(λt) と t e^(λt) が独立な解となる。負の λ なら両方とも減衰する。
+行列が温度分布のような無数の値を動かすとき、特別な向きに相当するものは何か。
+q(0)=1、q′(0)=0。秒と相対変位。共役対は λ=p±iβ、実根モードは λ₁=p、λ₂=r。A の行は (0,1) と (−λ₁λ₂,λ₁+λ₂)。根から解析解を計算。プリセットでは Ω=2 rad/s に統一。タップは共役対を指定。空間境界なし。
+#
+フーリエ変換|丸い波だけで角を作れるだろうか？
+回転機械の振動計に複雑な線が出た。軸が一周するたびの揺れと、羽根が通るたびの揺れが同居しているかもしれない。記録に試しの波を掛けて積分すると、周期の合う成分が足し合わされる。
+長さ L の周期にぴったり入る波の波数は kₙ=2πn/L。異なる整数の波は一周期で互いの積（片方を複素共役にする）の平均がゼロになる。だから一つずつ量を測れる。
+周期的な分布@u(x) = Σₙ cₙ e<sup>ikₙx</sup>|連続な波数@û(k) = ∫<sub>−∞</sub><sup>∞</sup> u(x)e<sup>−ikx</sup> dx
+Σ は各整数 n の項を足す記号、上の帽子は変換後の関数を表す。cₙ は u に逆向きの回転を掛けて一周期平均した複素係数。L を広げると波数の間隔 2π/L が詰まり、適切な減衰条件の下で和は積分になる。逆変換は û(k)e<sup>ikx</sup> を全波数で積分して 2π で割る。
+時間 t を分解すれば角周波数 ω（rad/s）、位置 x なら波数 k（rad/m）。e<sup>ikx</sup> は一回微分で ik 倍、二回で −k² 倍。第4章の固有ベクトルに相当する波を見つけた。微分の手間が掛け算一つになる。
+矩形波と三角波で項数を増やす。次に第3高調波（第2項）だけを弱めたり位相をずらしたりして、どこが崩れるか調べよう。
+矩形波では段差のそばの行き過ぎが狭く残る。これがギブス現象だ。三角波は角があるが値は連続で、高調波が早く小さくなる。振幅の棒が同じでも位相で合成波は変わる。
+音の高さ、軸の回転数、鉄板の縞の細かさは、それぞれ時間や空間の繰り返しで測れる。130 Hz の振動は毎秒130周期、ω=260π rad/s だ。
+波長を半分にすると二階微分の倍率は？@k が2倍だから −k² の絶対値は4倍。|矩形波の段差そのものにおける和は？@左右の極限の平均。±1 の切替点で全正弦項がゼロになることでも分かる。
+始動直後の振動や増え続ける信号では、無限の時間にわたる積分が収束するだろうか。
+周期2π、横軸は位相 x（rad）。奇数 n=1,3,… の sin(nx) を加算。矩形の係数は4/(πn)、三角は8(−1)^((n−1)/2)/(πn²)。選択項だけ倍率と位相を変更。送りは観測位置。破線は変更前の理想波。
+#
+ラプラス変換|スイッチを入れた瞬間を、式のどこに書く？
+扇風機が一定速度になれば回転数が気になる。電源を入れた直後なら、何秒でそこまで来るか知りたい。後者では開始時の速度を捨てられない。
+「ラプラス変換には時間があり、フーリエ変換には時間がない」。これは始動からの過渡応答と永続する正弦波を対比した教育上の比喩だ。どちらも変換後には積分変数 t が消える。フーリエ変換も位相に時間のずれを記録でき、短いパルスも扱える。
+フーリエ変換@∫<sub>−∞</sub><sup>∞</sup> f(t)e<sup>−iωt</sup> dt|片側ラプラス変換@F(s) = ∫₀<sup>∞</sup> f(t)e<sup>−st</sup> dt
+s=σ+iω と置くと核は e<sup>−σt</sup>e<sup>−iωt</sup>。第3章で a=−σ、b=−ω とした矢印だ。σ が正なら遠い未来を軽く数える。f=e<sup>at</sup> なら σ>a で収束し F=1/(s−a)。この半平面が収束領域、分母がゼロの a が極である。
+Y と U をそれぞれ y と u の片側ラプラス変換と書く。部分積分すると ℒ{y′}=sY−y(0)。y′+ky=u なら Y=(U+y(0))/(s+k)。初期値ゼロで入力 U から出力 Y への倍率 G=1/(s+k) を伝達関数と呼ぶ。極 −k が自然な減衰を教える。
+ω を固定し σ の符号を変える。入力 e<sup>0.5t</sup> を掛けたとき、積の包絡線が減る境目を探そう。
+核が少し減衰しても入力の成長に負けることがある。σ=0.5 ちょうどでは振動が続くか一定になり、通常の広義積分は収束しない。
+制御では極と応答、信号解析では周波数と位相を読む。因果的な信号が t<0 でゼロで虚軸が収束領域内なら、F(iω) はそのフーリエ変換になる。
+σ を増やすと振動周期は？@ω が同じなら周期は 2π/|ω| のまま。ω=0 は振動しない。|入力ゼロでも出力は出るか。@初期値があれば Y=y(0)/(s+k)。初期条件が残る効果だ。
+時間を変換できるなら、場所ごとに温度の違う板は、どんな方程式で動くのか。
+t≥0、秒。σ は s⁻¹、ω は rad/s。解析式で核の実部・虚部・絶対値と入力を掛けた絶対値を評価。表示窓の長さと無限積分の判定は別。空間境界なし。
+#
+偏微分方程式|温度計を一個から一万個に増やしたら？
+鉄板の温度計を横一列に並べる。一個ずつ隣との熱のやり取りを書くと、連立常微分方程式になる。間隔をゼロに近づければ、初期値を一つの関数として渡すことになる。
+T(x,t) の x を固定して時計を進めた傾きが ∂T/∂t。時刻を固定し板を横切る傾きが ∂T/∂x。複数の変数のうち一つだけを動かす微分を偏微分と呼ぶ。関数全体が状態なら、一般に無限次元の力学系だ。
+最も急な上り@∇T = (∂ₓT, ∂ᵧT)|周囲との比較@∇²T = ∂ₓ²T + ∂ᵧ²T
+勾配 ∇T は上り方向ときつさを表す。流れ J の発散 ∇·J=∂ₓJₓ+∂ᵧJᵧ は小さな箱からの正味の流出を体積あたりで測る。勾配の発散がラプラシアン。一次元では [T(x+h)−2T(x)+T(x−h)]/h² で近似できる。
+山頂で勾配はゼロでも、左右が低ければ曲率は負。真っすぐな坂では傾きが大きくても曲率はゼロだ。熱流が J=−κ∇T なら、正味の流入 −∇·J は一定の熱伝導率 κ とラプラシアンの積になる。
+山の幅と中心を変えよう。断面と平面を見比べ、上り矢印が集まる所でラプラシアンの符号を読もう。送りで観測線を動かせる。
+同じ高さでも狭い山ほど頂上の負の値が大きい。二次元では左右だけでなく上下も足す。片方が山、もう片方が谷なら打ち消し得る。
+弦の変位分布には速度分布も添える。静電位は電荷と境界から求める。量子状態には複素数の波動関数を与える。関数を使っても必要なデータは違う。
+両隣が3と7、中央5なら？@二階差分は0。右上がりでも左右とのやり取りは釣り合う。|T=x²−y² の原点は？@勾配ゼロでラプラシアンも2−2=0。極大ではなく鞍点だ。
+周囲との差を同じように測っても、その結果を速度にするか加速度にするかで現象が変わる。
+無次元の静的な山 T=exp(−r²/(2w²))。中心 (c,0)、r は中心からの距離。一次元は y=0 の断面。格子幅0.1の中心差分、端では式を外側にも延長。矢印は勾配の向き。色は各図の最大絶対値で規格化。送りは x 座標。
+#
+偏微分方程式の周期表|同じ山を置いて、四つの未来を作れるか？
+細長い棒の温度、張った弦の変位、水路を流れる染料の濃度に、同じ形の山を用意する。もう一つ、量子粒子の振幅にも同じ山を与える。写真を一枚見せられただけでは、次の写真を選べない。
+まず左辺に注目しよう。時間の一階微分なら変化の速さを、二階微分なら速さの変わり方を指定する。時間が現れない式には、空間の各点が同時に満たすつり合いが書かれている。
+熱伝導 · 放物型@∂ₜT = <em>α</em>∇²T|波動 · 双曲型@∂ₜ<sup>2</sup>u = <b>c²</b>∇²u|自由粒子 · 分散型@∂ₜψ = <b>iℏ/(2m)</b> ∇²ψ|移流 · 一階双曲型@∂ₜu = −v·∇u|ラプラス · 楕円型@∇²φ = 0|ポアソン · 楕円型@∇²φ = f
+α>0 は熱拡散率、ℏ は換算プランク定数、m は質量。α と ℏ/(2m) は共に長さ²/時間。c は波の速さ、v は流れの速度。φ は例えば電位、f は与えた源で静電気なら −電荷密度/誘電率。∂ₜ は ∂/∂t の略だ。
+古典的な二階の分類では最高階の微分の組合せを調べる。ここでは平滑化、波の伝播、境界から決まるつり合いが代表例だ。自由粒子は波数で波の進み方が違う分散を示す。複素係数の式を実係数の三分類へ機械的に入れるとその特徴を見落とす。
+山の幅をそろえて再生する。山が二つに分かれるもの、中心が移るもの、中心に残って幅が変わるものを探そう。
+波は初速度ゼロなので左右に半分ずつ進む。移流は丸ごと運ぶ。熱と量子は両方広がるが、量子で表示しているのは複素振幅の大きさ。測定の確率密度はその二乗に比例する。
+電磁場の波と静電位は同じ電磁気学に属しながら、時間発展と境界値問題の違いがある。後者では例えば外周の電位を与えて内部を解く。
+波だけ初期分布一枚で足りない理由は？@時間二階なので初速度も要る。右向きだけにしたければ一次元で uₜ(x,0)=−cuₓ(x,0)。|移流で端から出た山が戻るのは法則の効果か。@ここでは左右をつないだ周期境界の効果。無限の水路なら戻らない。
+広がるという観察だけでは、熱と量子の違いが分からない。山を波にほどいて比較しよう。
+無次元、周期2π、x∈[−π,π]。初期値は同位相の周期ガウス和（係数 exp(−w²n²/2) を頂点1に規格化、|n|≤32）。波は初速0、熱と量子の係数は0.22、c=v=1。熱・量子は各モードの厳密指数、波は左右の平行移動の平均、移流は右への移動。
+#
+熱伝導方程式とシュレーディンガー方程式|山が低くなった。中の波も弱くなったのか？
+二つの映像で、中央に集まっていた山がなだらかに広がった。熱と量子を見分けるために、今度は映像に含まれる一本の波を追いかける。第3章の回る針と第5章の波数を同時に使うところだ。
+空間だけをフーリエ変換する。u(x,t) のうち波数 k の係数を Cₖ(t) とすると、∇² が −k² 倍に替わる。あれほど大きかった関数の問題が、波ごとに独立した第2章の一行に戻る。
+熱伝導@∂ₜT = <em>α</em>∇²T|自由粒子@∂ₜψ = <b>iℏ/(2m)</b> ∇²ψ|熱の倍率@e<sup><em>−αk²t</em></sup>|量子の倍率@e<sup><b>−iℏk²t/(2m)</b></sup>
+ここでは一次元で考えよう。一般に ∂ₜu=(a+ib)∇²u なら Cₖ′=−(a+ib)k²Cₖ。従って長さは e<sup>−ak²t</sup> 倍、角度は −bk²t だけ変わる。熱では細い縞が消え、自由粒子ではどの針も短くならない。それでも場所ごとの振幅は変わる。合成するときの針の向きがずれるからだ。
+無限直線の初期形 exp(−x²/(2w²)) を考える。熱の分布の分散は w²+2αt。初期位相一定の量子波束では、規格化した |ψ|² の分散は w²/2+2b²t²/w²。熱の幅は長時間で √t、量子の幅は t に比例する。初めの分散の違いは二乗を取るためだ。
+「熱」と「量子」を切り替え、同じ時刻に波数3の棒と針を比べよう。次に a を少し正にする。どの棒から違いが見えるか。
+a=0 なら二乗積分の比が1のままでも、中央の |u|² は下がる。熱では温度の積分が保たれても二乗積分は減る。「何を足した量か」を言わずに保存を語れない。温度と波動関数は異なる物理量であり、中間の係数は数学的な補間だ。
+光の回折にも位相のずれによる広がりが現れる。熱画像と回折像で似た輪郭を見ても、背後の波の長さを調べると区別がつく。
+k=0 の棒が変わらない理由は？@空間一定の成分は二階微分がゼロ。周期境界で平均が保存される。|b の符号だけ反転すると何が変わる？@初期値が実数なら解は複素共役になる。虚部と位相の符号が反転し、絶対値と二乗は一致する。|量子の棒の長さだけから初期状態に戻せるか。@一般には位相も必要だ。長さが同じでも山の位置が異なることがある。
+針の長さと向きを記録した。時計を逆に回すとき、熱の短い針に何が起きるだろう。
+第8章と同じ周期・初期形で w=0.38、初期位相0。無次元の有限フーリエ和を直接評価。対称性で ±n の係数は等しく、棒は n≥0 の片側。位相は偏角の主値。二乗積分比は空間標本の二乗和を初期値で割る。周期端で回り込むため無限直線の幅の式は早期のみの目安。
+#
+時間の矢|最後の熱画像を、逆再生できるだろうか？
+温度を小数点以下まで測っても最後の桁には誤差がある。細い縞がその一桁より小さくなったとき、縞があった場合と、もともとなかった場合を見分けられるだろうか。
+順方向で100万分の1にした成分を戻すには100万倍する。誤差も同じ倍率を受ける。量子の回転を戻すには逆向きに回すだけでよい。長さの違いは広がらない。
+熱の逆倍率@e<sup><em>+αk²t</em></sup>|量子の逆倍率@e<sup><b>+ibk²t</b></sup>
+k は測定誤差の波数、t は経過時間。熱でも有限時刻に正確な係数があれば元の各成分を形式上計算できる。ところが波数に上限を設けなければ逆倍率に上限がない。入力のわずかな差で出力が大きく変わる逆問題だ。
+断熱板で平均からのずれの二乗積分は、その変化率が −2α∫|∇T|² となり減少する。こちらは熱方程式自体の性質。粗い時間刻みで計算が発散する現象とも、測定から過去を推定する難しさとも区別しよう。
+測定時刻と誤差の波数を決め、逆算を最後まで進める。誤差ゼロと100万分の1を比較しよう。縦軸の倍率にも注意。
+滑らかな元の山に細い凹凸が現れたら、誤差が履歴に見えている。量子側の複素振幅の誤差は大きさを保つ。現実に未知の波動関数を一回で読み取れると仮定した実験ではない。
+非破壊検査では高波数の増幅を途中で抑える正則化が使われる。細部を諦める程度と、雑音を許す程度を選ぶことになる。
+熱の順方向の計算精度を上げれば逆問題は解決するか。@観測誤差の増幅は解析式にもある。計算法だけでは除けない。|波数を2倍にしたら逆倍率は？@指数が4倍になるので倍率は元の4乗。測定間隔を細かくするだけでは難しさが増すこともある。
+熱を運ぶ微粒子まで追跡したら、この時間の向きはどこに見えるか。
+第9章と同じ初期値と周期。α=b=0.2、測定時刻 τ。測定値に ε cos(kx) を加え、時間 rτ だけ逆算。真の成分は時刻 (1−r)τ の式で直接評価し、誤差は逆倍率で別計算。図は実部、数値は誤差の複素係数（余弦振幅）の大きさ。無次元。
+#
+統計力学|一度広がった粒子を左側だけに戻すには？
+容器の左側に気体を集め、仕切りを抜く。どの粒子がどこへ飛んだかを記す観察者と、左右の個数だけを書く観察者を想像しよう。二人は同じ映画から違う記録を作る。
+全粒子の位置と速度の組が微視的状態。個数や温度のような少数の量でまとめたものが巨視的状態だ。多くの記録を一つにまとめる粗視化では、粒子を二つ交換しても集計表は変わらない。
+状態の数え方@S = k<sub>B</sub> ln W|位置の集計@H = −Σⱼ pⱼ ln pⱼ
+W は巨視的条件と両立する微視的状態の数（等重率を想定）、k<sub>B</sub> がボルツマン定数。pⱼ は粒子を一つ無作為に選んだとき区画 j にいる確率を個数比で推定したもの。右は位置だけの情報エントロピーで、熱力学的エントロピー全体とは異なる。
+独立で左右が等確率なら N 個全部が左にいる確率は 2<sup>−N</sup>。ほぼ半々になる配置は膨大だ。低エントロピーの特別な初期条件と、許された配置が典型的にどう現れるかという統計的仮定が効く。粗視化だけでは過去と未来の非対称性を選べない。
+広がるまで進め、速度を反転して再生する。途中で区画数を変えても出発点へ戻れるか。粒子の動きと個数表を見比べよう。
+反転直後の密度は同じでも、速度には粒子を集める精密な相関がある。区画数を増やせば位置を細かく読めるが速度は依然分からない。H は揺らぎ、区画数によって上限も変わる。
+固体では格子振動や電子がエネルギーを運ぶ。散乱と局所平衡を仮定して温度と熱流を結ぶと熱方程式に近づく。下の無衝突気体は記述の違いを示す模型で、熱伝導率を導く模型ではない。
+区画が一つなら H は？@確率1の一項だけでゼロ。どれほど複雑に動いても集計は一定だ。|密度だけ保存して逆転できるか。@同じ密度に別々の速度が対応するため、元の経路を選べない。
+同じ表にまとまった二つの状態は、世界そのものでも一つになったのか。
+単位正方形、480個の非相互作用粒子。初期位置は左1/4に一様、速度成分は −0.48〜0.48 の固定擬似乱数。壁で鏡面反射。直進座標を周期2で折り返す厳密解。反転は時間パラメーターを逆走させる。時間と長さは無次元。0 ln 0=0、H の単位は nat。
+#
+情報保存と情報消失|全員が同じ成績表を持っていたら、同じ答案を書いたのか？
+得点80点から間違えた設問は決まらない。答案そのものを返してもらえば分かる。手元にある記録の種類をはっきりさせよう。
+異なる入力が必ず異なる出力になる写像を単射という。出力の範囲を実際に届く先に限れば逆写像がある。二つを同じ記号に置き換えると、その記号をどれだけ拡大しても分離できない。
+閉じた量子系@U(t) = exp(−iHt/ℏ)|逆演算@U⁻¹(t) = U†(t)
+ここで H は時間に依存しない自己共役なエネルギー演算子（ハミルトニアン）。† は共役転置に対応する随伴。U†U=I だから内積 ⟨Uψ,Uφ⟩=⟨ψ,φ⟩。内積は一方を複素共役にして成分ごとの積を足す量で、自分自身との内積がノルムの二乗になる。
+回転で二点の距離は変わらない。横座標だけを残せば上下の違いは消える。量子でも内積を保つユニタリ変換は状態の区別しやすさを保つ。最初から重なりのある状態を一度の測定で完全に識別できるという意味ではない。
+三つの矢印を同時に回す。次に記録を半径だけに絞る。回転前のラベルを知らない読者が、記録からどれを選べるか考えよう。
+角度の違いが細かな相関に散らばれば回収は困難でも、全体に逆操作があるかもしれない。半径しか渡されない観察者には、違いが失われた模型と区別がつかない。
+第10章の熱の逆写像は存在範囲で不安定だった。ここでの半径への写像は単射でさえない。この二つの難しさは情報処理でも区別する必要がある。
+U の逆を順に掛けるとなぜ戻る？@時間一定の H に対し U(−t)U(t)=I。指数の符号が逆で同じ H の関数同士が可換だからだ。|半径を小数100桁まで書けば三者を区別できるか。@できない。初めから三つとも厳密に1で、角度という変数を捨てている。
+もし答案をしまった箱が、同じ得点表だけを残して消滅したらどうだろう。
+古典的な実平面の例。初期偏角0、2π/3、4π/3、半径1。角速度を掛けて回転し、半径への写像と比較。量子状態の全体位相を三つの物理状態とみなす図ではない。時間は無次元、境界なし。
+#
+ブラックホール情報パラドックス|箱が消えて、放射だけが残ったら？
+同じ質量、電荷、角運動量を持つ二つの星が違う内部状態から崩壊したとする。遠くで放射を全部集めた人は、どちらの星だったかを原理上どこまで見分けられるだろう。
+一般相対論では物質やエネルギーが時空の幾何に関わり、光の進める向きもその幾何で決まる。事象の地平面は、そこから外の遠方へ光さえ届かない領域の境界だ。古典論で内部を見られないことだけなら、記録を内部に置いておける。
+地平面のエントロピー@S<sub>BH</sub> = k<sub>B</sub>A/(4ℓ<sub>P</sub>²)|ホーキング温度@T<sub>H</sub> = ℏc³/(8πG M k<sub>B</sub>)
+半古典的な結果。A は地平面面積、ℓ<sub>P</sub>²=ℏG/c³、G は重力定数、c は光速。右式は無電荷・無回転の場合。曲がった時空で量子場を扱うと遠方へほぼ熱的な放射が出る。周囲からの吸収を無視すれば質量 M が減り温度が上がる。最後の瞬間までこの近似が使える保証はない。[4,5]
+量子論で一本の状態ベクトルで表せる状態を純粋状態、統計的な混ざりを持つ状態を混合状態と呼ぶ。全体が純粋でも、部分に分解できない量子もつれがあれば一部だけは混合に見える。二粒子をそれぞれ測って両方0となる状態を |00⟩、両方1を |11⟩ と書こう。例えば (|00⟩+|11⟩)/√2 と符号を引き算にした状態は片側だけなら同じ半々だが、両側を別の基底で測ると相関が違う。個々の放射が熱的でも全放射が同じとは限らない。
+初めの全体は純粋とし、集めた放射の細かい相関まで含むエントロピーを追う。蒸発後に内部も残留物もないとすると、最後の値は何でなければならないか。
+保存モデルでは放射と残りのもつれが増え、後半には先の放射と後の放射の相関が効いて最後はゼロに戻る。これがページ曲線の考え方だ。[6] 完全蒸発し、違いが全放射にも他の自由度にも残らず、純粋な初期状態が同じ熱的混合状態に行き着くなら、第12章の逆操作が成立しない。鉄板にはまだ原子があった。ここで問われるのは、その隠し場所の行方だ。
+有力な見方として、ホログラフィーでは特定の重力理論が境界上のユニタリな量子論と対応する。アイランド公式では放射とともに内部の候補領域も含め、境界の面積項と量子場のエントロピーの和を極値化し、候補中の最小値を選ぶ。特定の模型でページ曲線が再現された。[7,8] 現実的な四次元の蒸発末期や個々の情報がどう符号化されるかには未解決の点がある。天体の放射で曲線を実測したわけでもない。
+放射一個の温度が分かれば情報消失を証明できるか。@できない。多くの放射を一緒に調べたときの相関が残り得る。|最後にゼロへ戻れば元の星の状態まで決まるか。@ゼロは放射全体が純粋だという条件。異なる入力の内積まで保つかは別途確かめる必要がある。|縦軸は放出済みの熱量か。@放射全体の量子エントロピー。放射の量が増えながら相関のために下がり得る。
+原理的に戻せることと、手元の計算で未来を当てられること。その間にも大きな隔たりがある。
+概念模型。横軸 p は蒸発の進行度0〜1、縦軸は初期ブラックホールのエントロピーを単位とする放射の細粒化エントロピー。消失側 ηp、保存側 min(ηp,1−p)。η は仮定した傾き。折点は二候補の交差。時空や放射を解く数値計算ではない。
+#
+非線形力学系|方程式を知っていても、なぜ先が読めない？
+同じ振り子を大きく振ると、小さく振ったときより一往復に時間がかかる。初期角度を倍にしても、時刻ごとの角度はきれいに倍にならない。波を別々に進めて足す作戦の限界だ。
+足し算と定数倍を通せる線形性が失われると、ある振動が他の振動を作り出すことがある。長時間の軌道を引き寄せる集合がアトラクター。係数の変化で長期の振る舞いが質的に変わることを分岐という。
+ロジスティック写像@xₙ₊₁ = r xₙ(1−xₙ)|非線形振り子@θ″ = −sin θ − γθ′|ローレンツ系@x′ = 10(y−x)　y′ = x(ρ−z)−y　z′ = xy−8z/3
+写像では n は世代、r は増殖の強さ、1−x は混雑の効果。振り子では小角近似 sin θ≈θ を外した。対流の簡略模型であるローレンツ系の x は循環の強さ、y,z は温度分布のモードに対応し、ρ は加熱の強さに関わる。積 xz と xy がモードを結びつける。
+写像で r=2.8、3.2、3.9 を比べると一点への収束、二周期、複雑な変動が見える。カオスでは決定論的な規則でも近い初期値の差が増幅され、有限精度の予測に限界が生じる。乱雑に見える短い線だけでカオスを証明することはできない。
+写像で最初の差が目に見える世代を探す。振り子は大振幅と小角近似を重ねる。最後に ρ を10から28へ変え、二つの軌道が離れる時刻を観察しよう。
+摩擦のない単振り子は非線形でも通常の往復でカオスにならない。ローレンツ系では二つの軌道が同じ形の集合を巡りながら違う側へ行く。経路の予報と統計的な形の予報では必要な精度が違う。
+流体を下から加熱すると秩序だった対流模様が自発的に現れることがある。これが自己組織化の一例だ。カオス、熱の不可逆性、情報消失は別々に検討する。滑らかな常微分方程式では解の存在する有限区間で一意に逆走できても、逆走の誤差は大きくなり得る。
+写像の x と 1−x は次にどうなる？@同じ値になる。非単射性は周期的な領域でも起こり、カオスの証拠にはならない。|r=2.8 の非ゼロ固定点が安定な理由は？@固定点 1−1/r で写像の傾きは 2−r=−0.8。近くのずれは符号を変えながら縮む。|近似振り子の方が先に戻るのはなぜ？@正の小さくない角度で sin θ は θ より小さく、実際の復元力の方が弱い。
+予測と復元を分けて考えられるようになった。もう一度、最初の鉄板を見よう。
+無次元。写像は0.2と0.200001から120回まで直接反復。振り子は指定角、速度0、g/L=1。ローレンツは (1,1,1) と x のみ10⁻⁶加えた組。常微分方程式は RK4、刻み最大0.005。空間境界なし。長時間のカオス軌道は刻みや丸めにも敏感。
+#
+物理学を一枚の地図として眺める|鉄板に書いた線は、どこへ消えたのか？
+もう一度、断熱した鉄板を見る。序章では色の濃い場所が薄れていった。今度は大きな模様と細い模様を別々に見てほしい。一枚の画像に、違う速さで進む時計がいくつも入っている。
+状態を選び、時間発展を指数関数で書く。複素数を許すと回転が現れ、固有値で各モードの運命が決まる。フーリエ変換で空間をほどき、ラプラス変換で始動時の条件を追う。偏微分方程式の向こうに、最初の一行が戻ってきた。
+一本の縞@Cₖ′ = λₖCₖ|二つの時計@λₖ = <em>−αk²</em>　または <b>−ibk²</b>
+縞の波数 k と係数 Cₖ が決まれば、実部がその寿命を、虚部が一秒の回転角を教える。均一成分 k=0 の時計だけは針が進まない。
+熱の復元では小さな誤差が拡大し、統計力学の集計では異なる配置が同じ表になった。量子の閉じた系では全体の内積が保たれる。ブラックホールでは放射を含めた全体をどこまで追えばその条件を満たせるかが問題になった。
+細い模様の番号は8、太い模様は2。初期振幅を同じにして、細い方が半分になったとき太い方が何割残るかを先に予想しよう。
+減衰率の比は (8/2)²=16。細い模様の半減時に太い模様は 2^(−1/16)≒0.958 倍。失ったように見える模様について、どの程度の測定精度が要るかまで問い直せる。
+新しい現象に会ったら、何を状態にし、何を固定し、何を測り、何を捨てたかを先に尋ねよう。地図は未知の科目に出会ったときにも使える。
+平均温度だけから最初の筆跡を復元できるか。@平均はゼロ波数の一本。無数の模様が同じ平均を持つため不可能だ。|熱伝導からブラックホールの結論を導けるか。@導けない。共通するのは情報がどこに残るかという問い。法則も、全体と呼ぶ対象も違う。
+鉄板は何も変わっていない。変わったのは、読者の頭の中にある知識の配置である。
+序章と同じ断熱正方形。温度40+12M₂ exp(−0.08π²t)+AM₈ exp(−1.28π²t) °C。Mₙ=cos(nπx)cos(nπy)。長さと時間は無次元。熱拡散率0.01。固定した色域で比較する。
+`.trim().split('\n#\n').map(s=>s.trim().split('\n')), $=s=>document.querySelector(s),app=$('#app'),{sin,cos,exp,sqrt,PI:P,abs,max,min,log}=Math,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sum=a=>a.reduce((x,y)=>x+y,0),fmt=x=>abs(x)<1e-13?'0':abs(x)>=1e4||abs(x)<.001?x.toExponential(1):+x.toFixed(3),num=i=>i===0?'序':i===15?'終':('0'+i).slice(-2),title=i=>book[i][0].split('|')[0],link=(i,s)=>`<a href="#${i}" class="${i===ch?'on':''}">${s}</a>`,details=(s,p)=>`<details><summary>${s}</summary><p>${p}</p></details>`,eq=i=>'<div class="eq">'+book[i][3].split('|').map(x=>{let [a,b]=x.split('@');return '<div><small>'+a+'</small>'+b+'</div>'}).join('')+'</div>'
+const names='鉄板の問い 状態と軌道 指数関数 複素回転 固有値 フーリエ ラプラス 空間の微分 方程式の比較 熱と量子 時間の矢 統計力学 情報保存 ブラックホール 非線形系 再び鉄板へ'.split(' '),groups=['Ⅰ　変化を記す','Ⅱ　波に分ける','Ⅲ　時間を戻す','Ⅳ　情報を追う']
+let ch,t=0,run=false,prev,params={},limit,mode,dir=1,dt
+function map(){return '<h2>知識マップ</h2><div class="map">'+groups.map((g,j)=>'<section><small>'+g+'</small>'+arr(4,k=>{let i=4*j+k;return link(i,'<i>'+num(i)+'</i>'+names[i])}).join('')+'</section>').join('')+'</div><p class="caption">横断する道　'+link(3,'回転')+' → '+link(6,'変換の核')+'　／　'+link(4,'固有値')+' × '+link(5,'波数')+' → '+link(9,'熱と量子')+'　／　'+link(10,'逆算')+' → '+link(12,'情報')+' → '+link(13,'蒸発')+'</p>'}
+function branches(){return '<h2>力学系から伸びる七つの枝</h2><div class="grid branch">'+['熱工学　温度むらの寿命','振動工学　変位と速度','制御工学　極と応答','量子力学　位相の回転','統計力学　記録の粒度','流体力学　移流から対流へ','宇宙物理学　放射の相関'].map((s,j)=>link([10,1,6,9,11,14,13][j],s+' ↗')).join('')+'</div>'}
+function cover(){return `<div class="cover"><svg viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">${arr(42,i=>`<path fill="none" stroke="${i<19?'#f7ad61':'#6bceda'}" opacity=".64" d="M0 ${75+i*3} Q100 ${90+i*2} 175 ${100+i*1.4} C240 ${-120+9*i} 280 ${300-8*i} 420 ${18+i*4}"/>`).join('')}</svg><div><small>PHYSICS　/　大学初年級　　全16章</small><h1>力学系から眺める物理学</h1><p>熱伝導からブラックホールまで</p></div></div>`}
+function route(){
+run=false;let h=location.hash.slice(1)||'0';ch=+h;window.scrollTo(0,0)
+if(!book[ch]){app.innerHTML=h==='math'?'<article><h1>数式一覧</h1>'+book.map((s,i)=>link(i,num(i)+'　'+title(i))+eq(i)).join('')+'</article>':h==='terms'?terms:h==='refs'?refs:map()+branches()+'<article><h2>章別目次</h2>'+book.map((s,i)=>link(i,num(i)+'　'+title(i))+'<br>').join('')+'</article>';return}
+let [z,a,b,c,d,e,f,g,j,k,l,m]=book[ch]
+app.innerHTML=(ch===0?cover()+map()+'<p>知識は並べ方だけで面白くなる。番号をたどっても、気になる問いから入ってもいい。各実験は停止中にもつまみを動かせる。</p>':'')+`<article><small>${groups[ch>>2]}　 /　${ch&&ch<15?'第'+ch:num(ch)}章</small><div class="strip" aria-label="各章へのリンク">${names.map((n,i)=>link(i,num(i))).join('')}</div><h1>${title(ch)}</h1><a href="#lab" onclick="event.preventDefault();document.getElementById('lab').scrollIntoView()">実験へ移動 ↓</a><h2 class="lead">${z.split('|')[1]}</h2><p>${a}</p><p>${b}</p>${eq(ch)}<p>${d}</p><h3>並べて読む</h3><p>${e}</p>${extra[ch]?details('発展的な数学・補足',extra[ch]):''}${ch===15?branches():''}</article>
+<section class="lab" id="lab"><small>実験室　/　${num(ch)}</small><h2>${labs[ch]}</h2><p>${f}</p><div id="choices" class="row"></div><div class="params"></div><div class="row"><button id="play">▶ 再生</button><button id="step">一歩進む</button><button id="zero">最初へ</button><button id="reset">リセット</button>${ch===11?'<button id="reverse">速度反転</button>':''}</div><div class="clock"><span id="time"></span><input aria-label="進行位置" type="range" min="0" max="1000" value="0" id="seek"></div><div class="grid" id="fig"></div><div class="stat"></div>${details('計算方法・初期条件・境界・単位',m)}</section>
+<article><h2>観察を読み解く</h2><p>${g}</p><h3>ほかの分野へ</h3><p>${j}</p><h2>自分の言葉で確かめる</h2>${k.split('|').map((q,i)=>details((i+1)+'　'+q.split('@')[0],q.split('@')[1])).join('')}<blockquote>${l}</blockquote><div class="pager">${ch?link(ch-1,'← '+names[ch-1]):link('map','目次')} ${ch<15?link(ch+1,names[ch+1]+' →'):link(0,'序章へ戻る ↗')}</div></article>`
+setup()
+}
+const labs=['熱い模様の寿命','振り子を三つの窓から見る','増える、止まる、減る','回る針と二つの影','根を動かして扉を閉める','波を組み立てる','核の中をのぞく','山の高さ、傾き、曲率','同じ山の四つの未来','減衰から回転へ','測定に誤差を一つ入れる','粒子と集計表','異なる三点と一つの記録','ページ曲線の概念模型','二つの未来を追う','二つの時計を読む']
+const config=[
+[1.5,['細い模様 A',0,12,1,10]],
+[10,['初期角 °',-160,160,5,60],['初速 rad/s',-2,2,.1,0],['摩擦 γ',0,3,.05,.25]],
+[5,['係数 a',-1,1,.01,-.5]],
+[6,['実部 a',-.7,.45,.01,-.15],['虚部 b',-6,6,.1,3]],
+[6,['実部 p',-5,.6,.01,-.6],['虚部 β',0,4,.01,1.91],['実根 r',-5,.6,.01,-1]],
+[2*P,['項数',1,20,1,6],['調整する項の番号',1,20,1,2],['選択項の振幅倍率',0,3,.05,1],['位相差 °',-180,180,5,0]],
+[6,['σ',-.5,2,.05,.4],['ω',-6,6,.1,3]],
+[4,['幅 w',.25,1,.05,.55],['中心 c',-1,1,.05,0]],
+[5,['初期幅 w',.18,.8,.02,.38]],
+[4,['実部 a',0,.5,.005,0],['虚部 b',-.5,.5,.005,.22],['注目する波数 k',0,12,1,3]],
+[1,['測定時刻 τ',.1,1,.05,.65],['誤差の波数 k',1,10,1,10],['誤差 ε（百万分の一単位）',0,20,1,1]],
+[6,['一辺の区画数',1,18,1,6]],
+[6,['角速度',-3,3,.1,1]],
+[1,['放射側の傾き η',.6,1.6,.05,1]],
+[120,['増殖率 r',1,4,.01,3.9]]]
+config[15]=config[0]
+let buttons={4:['減衰振動','過減衰','臨界減衰','非減衰','共役対を編集','実根を編集'],5:['矩形波','三角波'],9:['熱','量子','中間'],14:['写像','振り子','ローレンツ']}
+function setup(){
+mode=ch===9?1:0;dir=1;run=false;controls(config[ch]);t=limit*[.1,.25,.5,.65,.5,.25,.5,.5,.28,.25,.97,.45,.17,.6,.7,.037][ch];draw()
+}
+function controls(cfg,vals){
+limit=cfg[0];dt=limit===120?1:limit/100
+$('.params').innerHTML=cfg.slice(1).map(([label,low,high,step,v],i)=>`<label>${label}<output id="o${i}"></output><input id="p${i}" type="range" min="${low}" max="${high}" step="${step}" value="${vals?.[i]??v}"></label>`).join('')
+$('#choices').innerHTML=(buttons[ch]||[]).map((s,i)=>`<button data-i="${i}">${s}</button>`).join('')
+document.querySelectorAll('.params input').forEach((el,i)=>el.oninput=()=>{if(ch===4){if(mode===2)$('#p2').value=$('#p0').value;mode=i===2?5:i===1?4:mode===1||mode===5||mode===2?5:4};if(ch===9)mode=-1;draw()})
+$('#choices').onclick=e=>{if(!e.target.dataset.i)return;mode=+e.target.dataset.i
+if(ch===4&&mode<4)controls(config[4],[[-.6,sqrt(3.64),-1],[-4,0,-1],[-2,0,-2],[0,2,-1]][mode])
+if(ch===9)controls(config[9],[...[[.22,0],[0,.22],[.08,.18]][mode],+$('#p2').value])
+if(ch===14){controls([config[14],[24,['初期角 °',5,175,5,145],['摩擦 γ',0,1,.01,0]],[40,['加熱 ρ',1,50,.5,28]]][mode]);t=limit*.8}
+draw()}
+$('#play').onclick=()=>{if(!run&&(dir>0?t>=limit:t<=0))t=dir>0?0:limit;run=!run;prev=performance.now();draw()}
+$('#step').onclick=()=>{run=false;advance(dt)}
+$('#zero').onclick=()=>{run=false;dir=1;t=0;draw()}
+$('#reset').onclick=setup
+$('#seek').oninput=e=>{run=false;t=limit*e.target.value/1000;draw()}
+if(ch===11)$('#reverse').onclick=()=>{dir*=-1;draw()}
+}
+function advance(v){t=max(0,min(limit,t+v*dir));if(t===0||t===limit)run=false;draw()}
+function animate(now){if(run&&now-prev>=38){advance(min(.12,(now-prev)/1000)*limit/(ch===14?20:10));prev=now}requestAnimationFrame(animate)}
+const B='#1667b1',O='#ba550b',G='#087753',R='#bb3543',D='#253e52',L='#d7e3e8'
+let out='',stat=''
+const line=(x,y,u,v,c=L,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`,dot=(x,y,c,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,txt=(x,y,s,c=D,a='middle')=>`<text x="${x}" y="${y}" font-size="13" text-anchor="${a}" fill="${c}">${s}</text>`
+function panel(label,body,cap='',id=''){out+='<div><strong>'+label+'</strong>'+(body.startsWith('<canvas')?body:`<svg ${id?'id="'+id+'"':''} role="img" aria-label="${label}" viewBox="0 0 360 228">${body}</svg>`)+'<div class="caption">'+cap+'</div></div>'}
+function plot(label,series,cap='',cursor=null,range=null){
+let pts=series.flatMap(s=>s[0]),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),[a,b,c,d]=range||[min(...xs),max(...xs),min(0,...ys),max(0,...ys)]
+if(b===a)b++;if(c===d){c--;d++}
+let X=x=>54+290*(x-a)/(b-a),Y=y=>195-172*(y-c)/(d-c),s=''
+for(let i=0;i<=4;i++){let x=a+(b-a)*i/4,y=c+(d-c)*i/4;s+=line(X(x),23,X(x),195)+line(54,Y(y),344,Y(y))+txt(48,Y(y)+4,fmt(y),D,'end')+txt(X(x),216,fmt(x),D,i===4?'end':i===0?'start':'middle')}
+if(c<=0&&d>=0)s+=line(54,Y(0),344,Y(0),'#93aabe')
+if(cursor!=null)s+=line(X(cursor),19,X(cursor),197,D,1.4,'3 3')
+for(let [p,col,dash] of series){s+=`<polyline fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="${dash||''}" points="${p.map(([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2)).join(' ')}"/>`;if(cursor===null&&p.length){let q=p.at(-1);s+=dot(X(q[0]),Y(q[1]),col)}}
+panel(label,s,cap)
+}
+function plane(label,pts,rad,cap){let f=x=>x*94/rad,s=line(70,110,290,110,D)+line(180,8,180,212,D)+txt(309,114,'実')+txt(198,16,'虚');let [u,v]=pts.at(-1);panel(label,s+`<circle cx="180" cy="110" r="94" stroke="${L}" fill="none"/><polyline points="${pts.map(([x,y])=>[180+f(x),110-f(y)]).join(' ')}" fill="none" stroke="${B}" stroke-width="2"/>`+line(180,110,180+f(u),110-f(v),O,2)+dot(180+f(u),110-f(v),O),cap+'　外円 '+fmt(rad))}
+const samples=(f,a=0,b=limit,n=240)=>arr(n+1,i=>{let x=a+(b-a)*i/n;return [x,f(x)]}),col=(p,i,j)=>p.map(q=>[q[i],q[j]])
+function rk(f,y,time,h){let n=max(1,Math.ceil(time/h)),r=time/n,res=[[0,...y]],add=(v,c)=>y.map((x,i)=>x+c*v[i]);for(let i=1;i<=n;i++){let a=f(y),b=f(add(a,r/2)),c=f(add(b,r/2)),d=f(add(c,r));y=y.map((x,j)=>x+r*(a[j]+2*b[j]+2*c[j]+d[j])/6);res.push([i*r,...y])}return res}
+const wave=(w,time,a,b,v=0)=>{
+let cs=arr(33,n=>(n?2:1)*exp(-w*w*n*n/2)),Z=sum(cs),re=[],im=[],amp=[],ang=[]
+cs.forEach((c,n)=>{let r=c/Z*exp(-a*n*n*time),q=-b*n*n*time;re.push(r*cos(q));im.push(r*sin(q));amp.push(r/(n?2:1));ang.push(Math.atan2(sin(q),cos(q)))})
+let points=arr(257,i=>{let x=P*(i/128-1),u=0,y=0;for(let n=0;n<=32;n++){let z=cos(n*(x-v*time));u+=re[n]*z;y+=im[n]*z}return [x,u,y,Math.hypot(u,y),u*u+y*y]})
+return {points,amp,ang,norm:sum(points.slice(1).map(q=>q[4]))*P/128}
+}
+function raster(id,n,f){let cv=$('#'+id),ctx=cv.getContext('2d');cv.width=cv.height=n;let img=ctx.createImageData(n,n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){let v=f(i,j),r=abs(v),end=v>0?[201,79,14]:[23,96,170];for(let k=0;k<3;k++)img.data[(j*n+i)*4+k]=244+(end[k]-244)*r;img.data[(j*n+i)*4+3]=255}ctx.putImageData(img,0,0)}
+const cv=id=>'<canvas width="240" height="240" id="'+id+'"></canvas>'
+function draw(){
+out=stat='';let after=()=>{},[a,b,c,d]=Array.from(document.querySelectorAll('.params input'),(el,i)=>{let v=+el.value;$('#o'+i).value=v;return v}),u=limit===120?Math.round(t):t
+document.querySelectorAll('#choices button').forEach((x,i)=>x.classList.toggle('active',i===mode))
+$('#play').textContent=run?'Ⅱ 一時停止':'▶ 再生';$('#seek').value=1000*u/limit
+$('#time').textContent=(ch===5?'観測位相 / rad　':ch===7?'観測点 x　':ch===10?'逆算割合　':ch===13?'蒸発進行度　':limit===120?'世代　':'t　')+fmt(ch===7?t-2:u)+(ch>0&&ch<7&&ch!==5?' s':'')+(ch===11?(dir>0?'　順方向':'　逆方向'):'')
+switch(ch){
+case 0:case 15:{
+let f=(n,x)=>exp(-.02*n*n*P*P*x),r=12*f(2,t),q=a*f(8,t)
+panel('板を上から見る　/　温度',cv('plate'),'青 16°C　・　白 40°C　・　橙 64°C')
+plot('縞の振幅 °C　/　時間',[[samples(x=>12*f(2,x)),B],[samples(x=>a*f(8,x)),O,'5 3']],'実線 太い縞 n=2　破線 細い縞 n=8',t,[0,1.5,0,12])
+after=()=>raster('plate',180,(i,j)=>{let x=P*(i+.5)/180,y=P*(j+.5)/180;return (r*cos(2*x)*cos(2*y)+q*cos(8*x)*cos(8*y))/24})
+stat='平均 40°C　中央 '+fmt(40+r+q)+'°C　太い縞 '+fmt(r)+'°C　細い縞 '+fmt(q)+'°C';break}
+case 1:{
+let p=rk(([x,v])=>[v,-9.81*sin(x)-c*v],[a*P/180,b],t,.01),[,x,v]=p.at(-1),E=([_,x,v])=>v*v/2+9.81*(1-cos(x)),M=max(3.3,...p.map(q=>abs(q[1])*1.04)),X=180+87*sin(x),Y=110+87*cos(x)
+panel('実際の運動',line(180,110,180,202,D,1,'4 4')+line(180,110,X,Y,D,3)+dot(X,Y,B,11)+dot(180,110,D)+txt(180,222,'θ = '+fmt(x*180/P)+'°'))
+plot('角度 θ / rad　対　時間 s',[[col(p,0,1),B]],'点が現在の角度',null,[0,10,-M,M])
+plot('位相空間　ω 対 θ',[[col(p,1,2),G]],'横 rad　縦 rad/s',null,[-M,M,-7,7])
+plot('力学的エネルギー / 質量',[[p.map(q=>[q[0],E(q)]),O]],'横 s　縦 J/kg',null,[0,10,0,max(1,E(p[0])*1.1)])
+stat='ω = '+fmt(v)+' rad/s　E = '+fmt(E(p.at(-1)))+' J/kg　初期との差 '+(E(p.at(-1))-E(p[0])).toExponential(2);break}
+case 2:plot('x(t)　/　時間 s',[[samples(x=>exp(a*x)),a<0?O:a>0?R:G]],'縦破線が現在時刻',t);stat='x = '+fmt(exp(a*t))+'　変化率 '+fmt(a*exp(a*t))+' /s　'+(a<0?'減衰':a>0?'増大':'平衡');break
+case 3:case 6:{
+if(ch===6){a=-a;b=-b}let r=x=>exp(a*x),f=x=>r(x)*cos(b*x),g=x=>r(x)*sin(b*x)
+plane('複素平面',samples(f,0,t).map(([x,y])=>[y,g(x)]),max(1,r(t)),'線分が現在の針')
+plot('実部・虚部・絶対値　/　秒',[[samples(f),B],[samples(g),O,'6 3'],[samples(r),G,'2 3']],'実線 実部　破線 虚部　点線 長さ',t)
+if(ch===6)plot('入力 × 核 の絶対値　/　秒',[[samples(x=>exp((.5+a)*x)),a<-.5?G:R]],'入力 exp(0.5t)',t)
+stat='実 '+fmt(f(t))+'　虚 '+fmt(g(t))+'　長さ '+fmt(r(t))+(ch===6?(a<-.5?'　積分は収束':'　積分は非収束'):'');break}
+case 4:{
+let real=[1,2,5].includes(mode);if(mode===2)c=a
+if(mode===0){b=sqrt(3.64);$("#o1").value=fmt(b)}
+let roots=real?[[a,0],[c,0]]:[[a,b],[a,-b]],X=x=>260+40*x,Y=y=>110-23*y
+let s=line(42,110,332,110,D)+line(260,8,260,210,D)+txt(321,131,'実')+txt(277,17,'虚')+arr(7,i=>txt(X(i-5),129,i-5)).join('')+[-4,-2,2,4].map(y=>txt(244,Y(y)+4,y)).join('')
+panel('固有値をタップで移動',s+roots.map(([x,y],i)=>dot(X(x),Y(y),x>0?R:B,i?4:7)).join(''),'横 実部　縦 虚部（各軸の縮尺は異なる）','rootplot')
+after=()=>{$('#rootplot').onpointerdown=e=>{let q=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());mode=4;$('#p0').value=(q.x-260)/40;$('#p1').value=abs(q.y-110)/23;draw()};$('#p1').parentNode.hidden=real;$('#p2').parentNode.hidden=!real||mode===2}
+function sol(x){let E=exp(a*x);if(real&&a!==c)return [(c*E-a*exp(c*x))/(c-a),a*c*(E-exp(c*x))/(c-a)];if(real||!b)return [E*(1-a*x),-a*a*x*E];return [E*(cos(b*x)-a*sin(b*x)/b),-E*(a*a+b*b)*sin(b*x)/b]}
+plot('時間応答 q　/　秒',[[samples(x=>sol(x)[0]),a>0?R:B]],'q(0)=1',t)
+plot('位相軌道　速度 対 変位',[[arr(301,i=>sol(t*i/300)),G]],'点が現在位置')
+stat='λ = '+(real?fmt(a)+' , '+fmt(c):fmt(a)+' ± '+fmt(b)+' i')+'　q = '+fmt(sol(t)[0]);break}
+case 5:{
+let cs=arr(a,j=>{let n=2*j+1;return (mode?8*(-1)**j/(P*n)**2:4/(P*n))*(j===b-1?c:1)}),f=x=>sum(cs.map((z,j)=>z*sin((2*j+1)*x+(j===b-1?d*P/180:0))))
+plot('合成波　/　位相 rad',[[samples(x=>mode?2/P*Math.asin(sin(x)):Math.sign(sin(x)),0,limit,640),D,'4 4'],[samples(f,0,limit,640),B]],'破線 理想形　実線 有限和',t)
+let M=max(...cs.map(abs),.01)
+panel('振幅スペクトル',cs.map((z,j)=>{let x=26+310*(j+.5)/a;return line(x,192,x,192-156*abs(z)/M,j===b-1?O:B,min(15,220/a))+(j%Math.ceil(a/10)?'':txt(x,212,2*j+1))}).join('')+txt(12,20,'最大 '+fmt(M),D,'start'),'横 高調波 n　橙 選択した項')
+stat='合成値 '+fmt(f(t))+'　'+(b>a?'選択項は現在の項数の外':'n = '+(2*b-1)+'　係数 '+fmt(cs[b-1]));break}
+case 7:{
+let h=.1,F=(x,y=0)=>exp(-((x-b)**2+y*y)/(2*a*a)),dx=(x,y=0)=>(F(x+h,y)-F(x-h,y))/(2*h),dd=(x,y=0)=>(F(x+h,y)+F(x-h,y)-2*F(x,y))/h**2,lap=(x,y)=>dd(x,y)+(F(x,y+h)+F(x,y-h)-2*F(x,y))/h**2,z=t-2
+plot('一次元　高さ',[[samples(F,-2,2),D]],'横 x　縦 T',z)
+plot('一次元　微分',[[samples(dx,-2,2),B],[samples(dd,-2,2),O,'6 3']],'実線 勾配　破線 二階差分',z)
+panel('二次元　高さと勾配',cv('hill'),'濃い橙ほど高い。矢印は上り、横線は y=0')
+panel('二次元　ラプラシアン',cv('lap'),'青 負　白 0　橙 正。点は観測位置')
+after=()=>{for(let id of ['hill','lap']){raster(id,240,(i,j)=>id==='hill'?F(i/60-2,2-j/60):lap(i/60-2,2-j/60)/abs(lap(b,0)));let g=$('#'+id).getContext('2d');g.strokeStyle=D;g.fillStyle=D;g.fillRect(0,120,240,1);g.fillRect(t*60-3,117,6,6);if(id==='hill')for(let i=12;i<240;i+=24)for(let j=12;j<240;j+=24){let x=i/60-2,y=2-j/60,v=dx(x,y),w=(F(x,y+h)-F(x,y-h))/(2*h);if(Math.hypot(v,w)<.001)continue;g.save();g.translate(i,j);g.rotate(Math.atan2(-w,v));g.beginPath();g.moveTo(-7,0);g.lineTo(7,0);g.lineTo(2,4);g.moveTo(7,0);g.lineTo(2,-4);g.stroke();g.restore()}}}
+stat='T = '+fmt(F(z))+'　傾き '+fmt(dx(z))+'　一次元 '+fmt(dd(z))+'　二次元 '+fmt(lap(z,0));break}
+case 8:{
+let init=wave(a,0,0,0).points,H=wave(a,t,.22,0).points,Q=wave(a,t,0,.22).points,V=wave(a,t,0,0,1).points,W=V.map(([x,y],i)=>[x,(y+V[256-i][1])/2])
+;[H,W,V,Q].forEach((p,i)=>plot(['熱　T','波動　u','移流　u','自由粒子　|ψ|'][i],[[col(init,0,1),D,'3 4'],[col(p,0,i===3?3:1),[O,B,G,B][i]]],'横 x　破線 初期形',null,[-P,P,-.1,1.1]))
+stat='波動の初速度はゼロ。量子の初期位相は一定。左右の端は同じ点。';break}
+case 9:{
+let {points:p,amp,ang,norm}=wave(.38,t,a,b),init=wave(.38,0,0,0)
+plot('実部と虚部',[[col(p,0,1),B],[col(p,0,2),O,'5 3']],'横 x　実線 実部　破線 虚部',null,[-P,P,-1,1])
+plot('絶対値とその二乗',[[col(p,0,3),D],[col(p,0,4),G,'4 3']],'横 x　実線 |u|　破線 |u|²',null,[-P,P,0,1])
+panel('各成分の振幅 |Cₖ|',arr(13,i=>{let x=34+24*i;return line(x,190,x,190-155*init.amp[i]/init.amp[0],L,13)+line(x,190,x,190-155*amp[i]/init.amp[0],i===c?O:B,8)+txt(x,211,i)}).join('')+txt(15,20,'最高 '+fmt(amp[0]),D,'start'),'横 k　灰色 初期値　橙 注目成分')
+panel('各成分の位相 arg Cₖ',arr(13,i=>{let x=34+i*24;return line(x,32,x,184,L)+dot(x,108-76*ang[i]/P,i===c?O:B)+txt(x,207,i)}).join('')+txt(14,35,'π')+txt(14,112,0)+txt(14,186,'−π'),'横 k　縦 rad　±π で折り返す')
+plane('選択した係数の軌道',samples(x=>x,0,t).map(([x])=>[exp(-a*c*c*x)*cos(-b*c*c*x),exp(-a*c*c*x)*sin(-b*c*c*x)]),1,'初期長で割った値')
+stat='k='+c+'　振幅 '+fmt(amp[c])+'　位相 '+fmt(ang[c])+' rad　∫|u|²dx / 初期値 = '+(norm/init.norm).toFixed(12)
+out+='<div><strong>全モードの数値　/　±k 共通</strong><div style="max-height:235px;overflow:auto;font:14px/1.9 monospace">k　　振幅　　　 位相 rad<br>'+amp.map((v,i)=>i+'　'+v.toExponential(4)+'　'+ang[i].toFixed(4)).join('<br>')+'</div></div>';break}
+case 10:{
+let e=c*1e-6,q=.2*b*b*a*t,back=e*exp(q)
+for(let i=0;i<2;i++){
+let p=wave(.38,(1-t)*a,i?0:.2,i?.2:0).points
+plot(i?'量子　逆回転':'熱　逆拡散',[[p.map(([x,y])=>[x,y+cos(b*x)*(i?e*cos(q):back)]),i?B:R],[col(p,0,1),D,'4 4']],'横 x　実線 復元　破線 同時刻の真値')}
+stat='残り時刻 '+fmt(a*(1-t))+'　熱の誤差 '+fmt(back)+'（×'+fmt(exp(q))+'）　量子の誤差 '+fmt(e)+'（×1）';break}
+case 11:{
+let seed=121,rnd=()=>((seed=seed*16807%2147483647)/2147483647),fold=x=>1-abs(((x%2)+2)%2-1),counts=Array(a*a).fill(0),p=arr(480,()=>{let x=fold(rnd()/4+.96*(rnd()-.5)*t),y=fold(rnd()+.96*(rnd()-.5)*t);counts[Math.floor(x*a)+a*Math.floor(y*a)]++;return [x,y]})
+let grid=arr(a+1,i=>line(76+i*208/a,10,76+i*208/a,218)+line(76,10+i*208/a,284,10+i*208/a)).join('')
+panel('微視的な位置',grid+p.map(([x,y],i)=>dot(76+208*x,10+208*y,i<3?R:B,i<3?3:1.7)).join(''),'赤は目印の3粒子')
+let M=max(...counts)
+panel('区画ごとの個数',counts.map((v,i)=>{let h=208/a,x=76+i%a*h,y=10+Math.floor(i/a)*h;return `<rect x="${x}" y="${y}" width="${h}" height="${h}" fill="${G}" opacity="${v/M}"/>`+(a<=8?txt(x+h/2,y+h/2+5,v,v/M>.6?'white':D):'')}).join('')+grid,'最濃 '+M+' 個　区画幅 '+fmt(1/a))
+stat='左半分 '+p.filter(v=>v[0]<.5).length+' / 480　H = '+fmt(-sum(counts.filter(Boolean).map(n=>n/480*log(n/480))))+' nat　区画数 '+a*a;break}
+case 12:{
+let colors=[B,O,G],s='<circle cx="180" cy="115" r="84" stroke="'+L+'" fill="none"/>',z=''
+for(let i=0;i<3;i++){let q=2*P*i/3+a*t,x=180+84*cos(q),y=115-84*sin(q),n='ABC'[i];s+=line(180,115,x,y,colors[i],2)+dot(x,y,colors[i])+txt(180+102*cos(q),119-102*sin(q),n,colors[i]);z+=txt(48,49+70*i,n,colors[i])+line(74,45+70*i,220,115,colors[i],2)}
+panel('回転後の平面',s,'角度を含む記録は3通り')
+panel('半径だけの記録',z+dot(220,115,D)+txt(268,119,'r = 1'),'入力を消すと出力は1通り')
+stat='回転角 '+fmt(a*t)+' rad　任意の二点の距離 √3　半径の差 0';break}
+case 13:{
+let h=x=>min(a*x,1-x)
+plot('放射のエントロピー　/　蒸発進行度',[[samples(x=>a*x),R,'6 4'],[samples(h),G]],'破線 消失仮説　実線 保存仮説',t,[0,1,0,max(a,1)])
+panel('情報の所在を考える',txt(180,27,'初期状態は純粋')+dot(88,111,D,63*sqrt(1-t))+arr(Math.round(90*t),i=>dot(209+i%10*12,61+Math.floor(i/10)*12,G,3)).join('')+txt(88,203,'残る面積の比 '+fmt(1-t))+txt(265,203,'集めた放射'),'面積と点の数は進行度の模式表示')
+stat='保存 '+fmt(h(t))+'　消失 '+fmt(a*t)+'　折点 p = '+fmt(1/(1+a))+'　実測値ではなく概念図';break}
+case 14:{
+if(!mode){let f=x=>a*x*(1-x),seq=x=>arr(u+1,i=>[i,i?x=f(x):x]),p=seq(.2),q=seq(.200001)
+plot('世代 n と xₙ',[[p,B],[q,R,'4 3']],'実線 0.2　破線 0.200001',null,[0,120,0,1])
+plot('次の世代 対 現在',[[samples(f,0,1),G],[samples(x=>x,0,1),D,'4 4'],[p.flatMap(([i,x])=>[[x,x],[x,f(x)]]),O]],'曲線と対角線の間をたどる',null,[0,1,0,1]);stat='現在の差 '+fmt(abs(p.at(-1)[1]-q.at(-1)[1]))}
+else if(mode===1){let solve=f=>rk(([x,v])=>[v,-f(x)-b*v],[a*P/180,0],t,.005),p=solve(sin),q=solve(x=>x)
+plot('角度 rad　/　時間',[[col(p,0,1),B],[col(q,0,1),O,'5 3']],'実線 非線形　破線 小角近似',null,[0,24,-3.2,3.2])
+plot('角速度 対 角度',[[col(p,1,2),B],[col(q,1,2),O,'5 3']],'位相空間',null,[-3.2,3.2,-3.2,3.2]);stat='角度差 '+fmt(abs(p.at(-1)[1]-q.at(-1)[1]))+' rad'}
+else{let solve=x=>rk(([x,y,z])=>[10*(y-x),x*(a-z)-y,x*y-8*z/3],[x,1,1],t,.005),p=solve(1),q=solve(1.000001),thin=p=>p.filter((v,i)=>!(i%3)||i===p.length-1)
+plot('ローレンツ軌道　z 対 x',[[col(thin(p),1,3),B],[col(thin(q),1,3),R,'3 3']],'実線 基準　破線 微小差')
+plot('時間に対する x',[[col(thin(p),0,1),B],[col(thin(q),0,1),R,'4 3']],'横 時間')
+stat='現在の x の差 '+fmt(abs(p.at(-1)[1]-q.at(-1)[1]))}break}
+}
+let sc=$('#fig div[style]')?.scrollTop||0;$('#fig').innerHTML=out;if(sc&&$('#fig div[style]'))$('#fig div[style]').scrollTop=sc;$('.stat').textContent=stat;after()
+}
+const extra={
+1:'位相図の軌道が交差すると、その点に二通りの未来があるように見える。時間に陽に依存せず解が一意な系では、同じ状態から出る未来は同じ。位置だけに投影した図では線が交差し得る。',
+4:'q′=v とすると v′=−Ω²q−2dv。係数行列の固有値は det(λI−A)=0 で求める。これは (λI−A)v=0 にゼロでない解がある条件だ。実部が負でも一時的な振幅増加はあり得る。',
+5:'積分 ∫u′e⁻ⁱᵏˣ dx を部分積分し、境界項が消えれば ikû が残る。有限周期でも端点の寄与が相殺する。異なる境界条件には正弦級数や余弦級数が適することがある。',
+6:'時刻を t₀ 遅らせるとフーリエ変換には exp(−iωt₀) が掛かる。振幅スペクトルだけなら同じだが、位相には遅れがある。伝達関数の極は、入出力に現れないモードや相殺があれば内部の固有値すべてを示すとは限らない。',
+7:'一定の密度 ρ と比熱 c で、発熱のない物質のエネルギー収支は ρc∂ₜT=−∇·J。フーリエの熱伝導則を入れると α=κ/(ρc)。κ の単位 W/(m K) を体積熱容量 J/(m³ K) で割れば m²/s が残る。',
+9:'無限直線で D=a+ib、初期振幅1のガウス形の解は u=w/√(w²+2Dt) × exp[−x²/{2(w²+2Dt)}]。平方根は t=0 から連続に選ぶ。D=ib として絶対値を二乗し、指数の実部を読むと本文の分散になる。温度の分散は温度超過分を面積で割った分布について述べた。',
+10:'周期境界や断熱境界で ∫T∇²T を部分積分すると −∫|∇T|² になる。逆算で誤差が巨大になるのは連続問題の性質。有限個のモードに制限すれば最大の逆倍率は有限だが、上限波数とともに急増する。',
+12:'実数の二次元回転の例は複素ヒルベルト空間の比喩である。量子では全体に同じ位相を掛けたベクトルは同じ物理状態を表す。二成分の相対位相は観測結果を変え得る。',
+13:'密度行列 ρ を用いると細粒化エントロピーは S=−k<sub>B</sub> Tr(ρ ln ρ)。対角化したときの確率を p とすれば第11章の和になる。純粋状態の固有値は一つだけ1で残りは0。もつれた二量子ビットの片側では 1/2,1/2 となる。ここでの S は放射だけを取り出して評価する。'}
+const terms='<article><h1>用語をたどる</h1><p>章番号から本文と実験へ移動できる。</p>'+[
+'1 状態|予測の出発点にする変数の組。','1 状態空間・軌道|可能な状態を置く空間と、その中で時間とともに描く経路。','1 自律系|時間が規則に直接現れない系。','2 平衡点|変化率がゼロの状態。','2 時定数|指数減衰で初期値の1/e倍になる時間。','3 位相|複素平面で正の実軸から測る向きの角度。','3 絶対値|複素数の原点からの距離。','4 固有値・固有ベクトル|変換で定数倍になる非零ベクトルと、その倍率。','4 モード|独立に時間発展させられる基本の形。','5 波数|空間1単位で進む位相。波長 λ に対して 2π/λ。','5 スペクトル|波数や周波数別に示した成分の一覧。','6 核|積分変換で元の関数に掛ける重み。','6 極|関数が負の整数べきの形で発散する孤立点。','6 収束領域|変換の積分が収束する複素変数の範囲。','7 場|空間の各点に値を割り当てたもの。','7 勾配・発散|スカラー場の最急上昇の矢印と、ベクトル場の局所的な湧き出しの強さ。','7 ラプラシアン|各座標の二階偏微分の和。','8 境界条件|端の値や流れ方など、空間領域の境で課す条件。','8 分散|波数によって位相速度が変わる性質。統計の分散は平均からのずれの二乗平均。','9 波動関数|絶対値の二乗を規格化すると位置の確率密度を与える複素振幅。','9 ノルム|関数の大きさ。ここでは二乗積分の平方根。','10 逆問題|観測から原因や過去を推定する問題。','11 粗視化|複数の細かな状態を同じ記録へまとめる操作。','11 エントロピー|可能な配置の多さや確率分布の不確かさを測る量。何を集計したかに注意。','12 単射|異なる入力が異なる出力を持つ写像。','12 ユニタリ演算|内積を保存し逆が随伴になる変換。','13 事象の地平面|未来の遠方へ信号が届かない領域の境界。','13 量子もつれ|全体の状態を各部分の独立な状態の積やその確率混合で書けない関係。','13 ページ曲線|蒸発に伴う放射の細粒化エントロピーの推移。','13 アイランド|放射のエントロピー計算に含める重力領域の候補。','14 分岐|パラメーター変化で軌道の種類や安定性が質的に変わること。','14 アトラクター|近くの軌道を長期的に引き寄せる集合。','14 初期値鋭敏性|ごく小さな初期値の差が時間とともに大きな違いになる性質。'
+].map(s=>{let [l,r]=s.split('|');return '<p>'+link(+l.split(' ')[0],l)+'　'+r+'</p>'}).join('')+'</article>'
+const refs=`<article><h1>参考文献と読み方</h1><p>本文・図・計算はオフラインで利用できる。以下の原典を外部サイトで開くときだけ通信が必要になる。</p><ol>
+<li>Gilbert Strang, <a href="https://math.mit.edu/~gs/linearalgebra/ila5/indexila5">Introduction to Linear Algebra</a>, 5th ed., 2016.　固有ベクトルと直交性。</li>
+<li>Brad G. Osgood, <a href="https://sts.stanford.edu/publications/lectures-fourier-transform-and-its-applications">Lectures on the Fourier Transform and Its Applications</a>.　級数から積分変換へ。</li>
+<li>David J. Griffiths & Darrell F. Schroeter, <a href="https://www.cambridge.org/highereducation/books/introduction-to-quantum-mechanics/990799CA07A83FC5312402AF6860311E">Introduction to Quantum Mechanics</a>, 3rd ed., 2018.　自由粒子・波束・測定。</li>
+<li>S. W. Hawking, <a href="https://doi.org/10.1007/BF02345020">Particle Creation by Black Holes</a>, Commun. Math. Phys. 43, 199–220 (1975).　半古典的な放射の計算。</li>
+<li>Robert M. Wald, <a href="https://doi.org/10.12942/lrr-2001-6">The Thermodynamics of Black Holes</a>, Living Reviews in Relativity (2001).　地平面と熱力学。</li>
+<li>Don N. Page, <a href="https://arxiv.org/abs/hep-th/9306083">Information in Black Hole Radiation</a> (1993).　放射の相関を考える。</li>
+<li>Ahmed Almheiri ほか, <a href="https://arxiv.org/abs/1908.10996">The Page curve of Hawking radiation from semiclassical geometry</a> (2019年公開の原稿).　アイランドを含む計算例。</li>
+<li>Ahmed Almheiri ほか, <a href="https://arxiv.org/abs/2006.06872">The entropy of Hawking radiation</a> (2020年公開の総説原稿).　重力と細粒化エントロピー。</li>
+<li>Steven H. Strogatz, <a href="https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509/">Nonlinear Dynamics and Chaos</a>, 3rd ed.　分岐とカオス。</li></ol>
+<h2>計算を検算するには</h2><p>各実験は同じ入力から再計算する。グラフの点を結ぶ直線は表示用の補間。RK4 は一歩の間に傾きを4回評価して重み付き平均を取る方法で、保存則を厳密に保つ保証はない。下の値はこの端末で再計算する。</p><button onclick="check()">保存量と刻み幅を検算</button><p id="report"></p><p>倍精度の丸めにより末尾に差が出る。ここでの目安は二乗積分と平均の差が10⁻¹²未満、振り子のエネルギー差が10⁻⁶未満。有限モードでの保存は、切り捨てた波まで正しく解けた保証にはならない。</p></article>`
+function check(){
+let A=wave(.38,0,0,0),B=wave(.38,4,0,.5),C=wave(.38,4,.5,0),mean=p=>sum(p.points.slice(1).map(q=>q[1]))/256
+function diff(h){let [,x,v]=rk(([x,v])=>[v,-9.81*sin(x)],[P/3,0],10,h).at(-1);return abs(v*v/2+9.81*(.5-cos(x)))}
+$('#report').innerHTML=['量子の二乗積分比と1の差　'+abs(B.norm/A.norm-1).toExponential(3),'熱の平均値の差　'+abs(mean(C)-mean(A)).toExponential(3),'60°・摩擦なしで10秒後のエネルギー差（J/kg）','刻み0.01秒　'+diff(.01).toExponential(3),'刻み0.005秒　'+diff(.005).toExponential(3)].join('<br>')}
+window.onhashchange=route;route();requestAnimationFrame(animate)
+</script></html>
